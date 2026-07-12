@@ -1,0 +1,18 @@
+{
+  "name": "codenexa-docs-ai-webapp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Мини-апп CodeNexa Docs AI — plain ES modules, без сборки. package.json нужен только для dev-инструментов (lint/format), не для рантайма.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src",
+    "format": "prettier --write \"src/**/*.{js,css}\"",
+    "format:check": "prettier --check \"src/**/*.{js,css}\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "eslint": "^9.15.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.3.3"
+  }
+}

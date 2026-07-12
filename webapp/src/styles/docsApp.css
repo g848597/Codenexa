@@ -1,0 +1,92 @@
+/* AI Docs — веб-приложение поверх REST API codenexa-docs-ai (см. src/components/docsApp.js).
+   Использует те же токены, что и остальной проект (src/styles/tokens.css). */
+
+.docs-app{padding-bottom:8px;}
+
+.da-topbar{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+.da-back{display:inline-flex; align-items:center; gap:6px; background:none; border:none; color:var(--text-dim); font-family:var(--font-body); font-size:12.5px; font-weight:500; cursor:pointer; padding:0;}
+.da-back:active{color:var(--text);}
+.da-brand{font-family:var(--font-display); font-size:14px; font-weight:600; color:var(--text-dim);}
+
+.da-h2{font-family:var(--font-display); font-size:19px; font-weight:600; margin-bottom:8px;}
+.da-hint-block{font-size:12.5px; color:var(--text-dim); line-height:1.5; margin-bottom:14px;}
+.da-hint-block a{color:var(--steel);}
+
+/* --- Home tiles --- */
+.da-hero{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:20px; margin-bottom:16px;}
+.da-hero-title{font-family:var(--font-display); font-size:20px; font-weight:600; margin-bottom:6px;}
+.da-hero-sub{font-size:12.5px; color:var(--text-dim); line-height:1.5;}
+
+.da-tiles{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.da-tile{display:flex; flex-direction:column; align-items:flex-start; gap:4px; background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-md); padding:16px 14px; cursor:pointer; text-align:left; color:var(--text); font-family:var(--font-body);}
+.da-tile:active{transform:scale(.97); border-color:var(--line-strong);}
+.da-tile-icon{font-size:22px; margin-bottom:2px;}
+.da-tile-hint{font-size:11px; color:var(--text-faint);}
+
+/* --- Lists (categories / templates / documents) --- */
+.da-list{display:flex; flex-direction:column; gap:8px; margin-bottom:16px;}
+.da-list-item{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px 16px; cursor:pointer; text-align:left; color:var(--text); font-family:var(--font-body);}
+.da-list-item:active{border-color:var(--line-strong);}
+.da-list-item.locked{opacity:.6;}
+.da-list-title{display:block; font-size:13.5px; font-weight:600;}
+.da-list-desc{display:block; font-size:11.5px; color:var(--text-dim); margin-top:2px;}
+.da-list-count{font-family:var(--font-mono); font-size:11px; color:var(--text-faint);}
+.da-arrow{color:var(--text-faint); font-size:16px;}
+.da-lock{font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; color:var(--amber); background:var(--amber-dim); padding:3px 8px; border-radius:5px; flex-shrink:0;}
+
+.da-pager{display:flex; align-items:center; justify-content:space-between; font-size:12.5px; color:var(--text-dim); margin-top:6px;}
+
+/* --- Forms --- */
+.da-form{display:flex; flex-direction:column; gap:14px; margin-bottom:16px;}
+.da-field{display:flex; flex-direction:column; gap:6px;}
+.da-field-label{font-size:12.5px; font-weight:600; color:var(--text);}
+.da-optional{font-weight:400; color:var(--text-faint);}
+.da-field input[type="text"], .da-field select, .da-form textarea{
+  font-family:var(--font-body); font-size:14px; color:var(--text); background:var(--bg-elevated);
+  border:1px solid var(--line); border-radius:var(--radius-sm); padding:11px 12px; resize:vertical;
+}
+.da-field input[type="text"]:focus, .da-form textarea:focus, .da-field select:focus{outline:2px solid var(--steel); outline-offset:1px; border-color:var(--steel);}
+.da-field-hint{font-size:11px; color:var(--text-faint);}
+
+.da-btn-primary{font-family:var(--font-body); font-weight:700; font-size:14px; color:var(--on-ledger); background:var(--ledger); border:none; padding:13px 18px; border-radius:var(--radius-md); cursor:pointer;}
+.da-btn-secondary{font-family:var(--font-body); font-weight:600; font-size:13.5px; color:var(--text); background:var(--bg-elevated); border:1px solid var(--line-strong); padding:12px 16px; border-radius:var(--radius-md); cursor:pointer;}
+.da-btn-ghost{font-family:var(--font-body); font-weight:600; font-size:13px; color:var(--text-dim); background:none; border:1px solid var(--line); padding:11px 16px; border-radius:var(--radius-md); cursor:pointer;}
+.da-btn-danger{font-family:var(--font-body); font-weight:600; font-size:13.5px; color:var(--danger-text); background:rgba(255,90,64,0.1); border:1px solid rgba(255,90,64,0.3); padding:12px 16px; border-radius:var(--radius-md); cursor:pointer;}
+.da-btn-primary:disabled, .da-btn-secondary:disabled, .da-btn-danger:disabled{opacity:.55; cursor:default;}
+
+.da-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;}
+
+/* --- Preview / document text --- */
+.da-preview{white-space:pre-wrap; word-break:break-word; font-family:var(--font-body); font-size:13px; line-height:1.6; background:var(--bg-elevated); border:1px solid var(--line); border-radius:var(--radius-md); padding:16px; margin-bottom:16px; max-height:52vh; overflow-y:auto;}
+
+/* --- Loading / error / empty --- */
+.da-loading{display:flex; align-items:center; gap:10px; padding:32px 8px; color:var(--text-dim); font-size:13px;}
+.da-spinner{width:16px; height:16px; border-radius:50%; border:2px solid var(--line-strong); border-top-color:var(--ledger); animation:da-spin .8s linear infinite;}
+@keyframes da-spin{to{transform:rotate(360deg);}}
+
+.da-error{padding:24px 16px; text-align:center; color:var(--text-dim); font-size:13px;}
+.da-error p{margin-bottom:12px;}
+.da-inline-error{font-size:12.5px; color:var(--danger-text); background:rgba(255,90,64,0.08); border:1px solid rgba(255,90,64,0.25); border-radius:var(--radius-sm); padding:10px 12px;}
+
+.da-empty{text-align:center; padding:28px 12px; color:var(--text-faint); font-size:13px; border:1px dashed var(--line-strong); border-radius:var(--radius-md);}
+.da-empty p{margin-bottom:14px;}
+
+/* --- AI constructor result --- */
+.da-ai-result{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; gap:10px; font-size:13px;}
+
+/* --- Profile uploads --- */
+.da-upload-block{display:flex; flex-direction:column; gap:6px; background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px 16px; margin-bottom:10px;}
+.da-upload-block input[type="file"]{font-size:12px; color:var(--text-dim);}
+
+/* --- Tariffs --- */
+.da-plans{display:flex; flex-direction:column; gap:12px; margin-bottom:16px;}
+.da-plan{background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px;}
+.da-plan.current{border-color:var(--ledger); box-shadow:0 0 0 1px var(--ledger) inset;}
+.da-plan-title{font-family:var(--font-display); font-size:16px; font-weight:600;}
+.da-plan-price{font-family:var(--font-mono); font-size:13px; color:var(--ledger); margin:4px 0 10px;}
+.da-plan-features{list-style:none; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;}
+.da-plan-features li{font-size:12.5px; color:var(--text-dim); padding-left:16px; position:relative;}
+.da-plan-features li::before{content:'✓'; position:absolute; left:0; color:var(--ledger);}
+
+.da-checkout{background:var(--bg-elevated); border:1px solid var(--line-strong); border-radius:var(--radius-md); padding:16px; margin-top:6px; font-size:13px; display:flex; flex-direction:column; gap:10px;}
+.da-code-block{display:block; font-family:var(--font-mono); font-size:12px; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px 12px; word-break:break-all;}
